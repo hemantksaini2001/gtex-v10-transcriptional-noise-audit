@@ -1,3 +1,4 @@
+"""Two-step sensitivity checks (+DTHHRDY, +SMGEBTCH) and cross-organ artifact screen."""
 import os
 import numpy as np
 import pandas as pd

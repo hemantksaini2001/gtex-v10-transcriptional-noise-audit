@@ -1,3 +1,4 @@
+"""Raw-count TMM-CPM audit (S6), per-gene Freedman-Lane (B=19,999), and multi-gamma spike-ins (S7)."""
 import os
 import gzip
 import time
@@ -312,9 +313,7 @@ def main():
     meta = load_metadata()
     print(f"Loaded metadata: {len(meta)} complete-case samples", flush=True)
 
-    # =========================================================
     # PART 1: RAW GENE READ COUNTS (GTEx v10 counts-by-tissue)
-    # =========================================================
     print("\n=== PART 1: COUNT-BASED ANALYSIS (GTEx v10 gene_reads) ===", flush=True)
     count_rows = []
     for slug, label in TISSUES:
@@ -437,9 +436,7 @@ def main():
         flush=True,
     )
 
-    # =========================================================
     # PART 2: PER-GENE FREEDMAN-LANE (B = 19,999) ON SURVIVING HITS
-    # =========================================================
     print("\n=== PART 2: PER-GENE FREEDMAN-LANE (B = 19,999) ===", flush=True)
     fl_rows = []
     for slug, label in TISSUES:
@@ -498,9 +495,7 @@ def main():
     df_fl = pd.DataFrame(fl_rows)
     df_fl.to_csv(os.path.join(OUT_DIR, "freedman_lane_19999_per_gene.csv"), index=False)
 
-    # =========================================================
     # PART 3: POSITIVE-CONTROL SIMULATED NOISE SPIKE-IN RECOVERY
-    # =========================================================
     print("\n=== PART 3: POSITIVE-CONTROL SIMULATED NOISE SPIKE-IN RECOVERY ===", flush=True)
     sim_tissues = [
         ("muscle_skeletal", "Muscle - Skeletal"),

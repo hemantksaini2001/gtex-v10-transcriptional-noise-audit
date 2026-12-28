@@ -1,3 +1,4 @@
+"""Strict joint OLS audit, histone/pseudogene expression check (S8), and Colon muscularis collapse (S3)."""
 import os
 import numpy as np
 import pandas as pd
@@ -195,7 +196,7 @@ def main():
             c = int(np.sum(~in_upr & pnu_w_mask))
             d = int(np.sum(~in_upr & ~pnu_w_mask))
             or_u, p_u = stats.fisher_exact([[a, b], [c, d]], alternative="greater")
-            print(f"\n[STRICT JOINT OLS — WHOLE BLOOD UPR (well-expressed)]: {a}/{int(np.sum(in_upr))} Pure-Noise-Up (OR={or_u:.2f}, p={p_u:.2e})")
+            print(f"\n[STRICT JOINT OLS - WHOLE BLOOD UPR (well-expressed)]: {a}/{int(np.sum(in_upr))} Pure-Noise-Up (OR={or_u:.2f}, p={p_u:.2e})")
 
             # Also check Ventilator-only (DTHHRDY == 0) in Whole Blood!
             v_mask = (meta["DTHHRDY"] == 0).to_numpy()

@@ -1,3 +1,4 @@
+"""Batch (SMGEBTCH), TMM, 10-PC sensitivity, full-precision VIF_age, N_eff, and MDES power audit (S5)."""
 import os, gzip, time
 import numpy as np
 import pandas as pd
@@ -200,7 +201,7 @@ for tissue_name, fname in TISSUE_FILES:
 
     rows.append({
         "Tissue": tissue_name, "N": N, "G": G, "Pct_Vent": round(pct_vent, 1),
-        "VIF_age": round(vif_age, 2), "N_eff": round(n_eff, 0),
+        "VIF_age": float(vif_age), "N_eff": round(n_eff, 0),
         "MDES_r_GW": round(r_mdes_gw, 3), "MDES_r_001": round(r_mdes_001, 3),
         "MDES_40yr_pct": round(beta_mdes_40yr_pct, 1),
         "Base_Mean": n_mean_base, "Base_Noise": n_noise_base,

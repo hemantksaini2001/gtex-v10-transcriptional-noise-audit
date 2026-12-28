@@ -1,3 +1,4 @@
+"""Initial GTEx v10 bulk screen, UPR enrichment, and exploratory Shannon entropy (S11)."""
 import os
 import gzip
 import numpy as np

@@ -1,3 +1,4 @@
+"""Skewness-robust dispersion estimators (Im 2000, Koenker, Double GLM) and Freedman-Lane permutations (S4)."""
 import os, glob, gzip, time
 import numpy as np
 import pandas as pd

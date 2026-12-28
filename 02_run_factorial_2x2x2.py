@@ -1,3 +1,4 @@
+"""2x2x2 factorial ablation: regression design, DTHHRDY adjustment, and TPM filtering (S1, S2)."""
 import os, glob, gzip, time
 import numpy as np
 import pandas as pd
